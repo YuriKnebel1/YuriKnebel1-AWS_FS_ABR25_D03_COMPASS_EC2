@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  email     String   @unique
+  password  String
+  isDeleted Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  games      Game[]
+  categories Category[]
+  platforms  Platform[]
+}
+
+model Game {
+  id              Int        @id @default(autoincrement())
+  title           String
+  description     String?
+  imageUrl        String?
+  acquisitionDate DateTime
+  finishDate      DateTime?
+  status          GameStatus
+  isFavorite      Boolean    @default(false)
+  isDeleted       Boolean    @default(false)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  userId          Int
+  categoryId      Int
+  platformId      Int?
+
+  user            User       @relation(fields: [userId], references: [id])
+  category        Category   @relation(fields: [categoryId], references: [id])
+  platform        Platform?  @relation(fields: [platformId], references: [id])
+
+  @@index([userId])
+  @@index([categoryId])
+  @@index([platformId])
+  @@index([isFavorite])
+  @@index([status])
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  isDeleted   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+  games       Game[]
+
+  @@index([userId])
+
+}
+
+model Platform {
+  id              Int      @id @default(autoincrement())
+  title           String
+  company         String?
+  acquisitionYear Int?
+  imageUrl        String?
+  isDeleted       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id])
+  games           Game[]
+
+  @@index([userId])
+ 
+}
+
+enum GameStatus {
+  Playing
+  Done
+  Abandoned
+}
