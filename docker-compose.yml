@@ -1,65 +1,45 @@
 version: "3.8"
 
 services:
-  postgres:
-    image: postgres:15-alpine
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: gamelistdb
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    deploy:
-      resources:
-        limits:
-          memory: 400M
-          cpus: "0.3"
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: gamelistdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
-  backend:
-    build: ./backend
-    environment:
-      DATABASE_URL: "postgresql://postgres:password@postgres:5432/gamelistdb"
-      PORT: 3000
-      NODE_ENV: development
-      JWT_SECRET: "your_jwt_secret"
-    command: sh -c "npx prisma db push && npm run dev"
-    depends_on:
-      - postgres
-    deploy:
-      resources:
-        limits:
-          memory: 350M
-          cpus: "0.4"
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/gamelistdb"
+      PORT: 3000
+      NODE_ENV: development
+      JWT_SECRET: "your_jwt_secret"
+    command: sh -c "npx prisma db push && npm run dev"
+    depends_on:
+      - postgres
 
-  frontend:
-    build: ./frontend
-    volumes:
-      - frontend-dist:/var/www/html
-    depends_on:
-      - backend
-    deploy:
-      resources:
-        limits:
-          memory: 200M
-          cpus: "0.3"
+  frontend:
+    build: ./frontend
+    volumes:
+      - frontend-dist:/var/www/html
+    depends_on:
+      - backend
 
-  nginx:
-    build: ./nginx
-    ports:
-      - "80:80"
-    volumes:
-      - frontend-dist:/var/www/html
-    depends_on:
-      - frontend
-      - backend
-    deploy:
-      resources:
-        limits:
-          memory: 50M
-          cpus: "0.2"
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    volumes:
+      - frontend-dist:/var/www/html
+    depends_on:
+      - frontend
+      - backend
 
 volumes:
-  postgres_data:
-  frontend-dist:
+  postgres_data:
+  frontend-dist:
