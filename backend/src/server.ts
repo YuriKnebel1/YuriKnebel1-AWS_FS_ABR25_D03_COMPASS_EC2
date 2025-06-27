@@ -4,8 +4,12 @@ dotenv.config();
 import app from './app';
 
 const PORT = process.env.PORT || 3000;
+const API_PREFIX = process.env.API_PREFIX || '';
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-  console.log(`Health check URL: http://localhost:${PORT}/health`);
+  if (API_PREFIX) {
+    console.log(`Health check (externo): http://localhost${API_PREFIX}/health`);
+  } else {
+    console.log(`Health check (local): http://localhost:${PORT}/health`);
+  }
 });

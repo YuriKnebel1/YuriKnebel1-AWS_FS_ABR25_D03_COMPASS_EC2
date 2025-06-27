@@ -1,253 +1,196 @@
-# 🎮 COMPASS Games List
+# 🎮 Compass Games List
 
-A comprehensive game tracking application that allows users to manage their video game collection, categorize games, track progress, and organize gaming platforms.
+A fullstack application for managing a personal game library. Users can register, log in, and organize their games by categories and platforms, all with a responsive UI and RESTful backend.
 
-## 📝 Description
+---
 
-COMPASS Games List is a full-stack web application designed for gamers who want to maintain an organized digital catalog of their video game collection. The application helps users track their gaming progress, categorize games, and manage their gaming platforms - providing insights into their gaming habits and collection.
+## 🚀 Getting Started Locally
 
-## 🤝 Contributors
+### 📦 Prerequisites
 
-- [Yago Ronchi](https://github.com/Yagoks5)
-- [Yuri Knebel](https://github.com/YuriKnebel1)
-- [Victor Junior](https://github.com/VictorJunior-creator)
-- [Thalles Fabian](https://github.com/thallesfabian)
-- [Wilians](https://github.com/wilians01)
+- [Docker](https://www.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
 
-## ✨ Features & Functionalities
+### ▶️ Run with Docker
 
-### User Management
+Clone the repository and start all services:
 
-- User registration and authentication
-- Secure login with JWT authentication
-- User profile management
+```bash
+docker-compose up --build
+```
 
-### Game Management
+Access the app locally:
 
-- Add, edit, and delete games
-- Track game status (Playing, Done, Abandoned)
-- Mark games as favorites
-- Record acquisition and completion dates
-- Add game descriptions and cover images
+- **Frontend**: http://localhost
+- **API**: http://localhost/api
+- **Health Check**: http://localhost/api/health
 
-### Categories Management
+Stop and clean up:
 
-- Create custom game categories
-- Organize games by category
-- Filter games by category
+```bash
+docker-compose down
+```
 
-### Platform Management
+🧹 To remove volumes and reset database:
 
-- Track gaming platforms (consoles, PC, etc.)
-- Record platform details (company, acquisition year)
-- Organize games by platform
+```bash
+docker-compose down -v
+```
 
-### Dashboard
+---
 
-- View game statistics and insights
-- Track gaming progress across platforms
-- See recent activity
-
-## 🛠️ Technologies Used
-
-### Backend
-
-- **Node.js** - JavaScript runtime environment
-- **Express.js** - Web application framework
-- **TypeScript** - Strongly typed programming language
-- **Prisma** - Next-generation ORM for Node.js and TypeScript
-- **SQLite** - Lightweight database
-- **JWT** - JSON Web Tokens for authentication
-- **bcryptjs** - Password hashing
+## 🧰 Tech Stack
 
 ### Frontend
 
-- **React 19** - UI library
-- **TypeScript** - Type safety
-- **React Router v7** - Routing
-- **React Query (TanStack Query)** - Data fetching and state management
-- **Vite** - Next-generation frontend tooling
-- **React Toastify** - Toast notifications
-- **React Icons** - Icon library
-- **Axios** - HTTP client
-
-## 📁 Project Structure
+- **React 19** with **Vite**
+- **TypeScript**
+- **Axios**, **React Router DOM**
 
 ### Backend
 
-```
-backend/
-├── prisma/
-│   └── ...
-├── src/
-│   ├── controllers/
-│   ├── generated/prisma/
-│   ├── middleware/
-│   ├── routes/
-│   ├── services/
-│   ├── types/
-│   ├── utils/
-│   ├── app.ts
-│   └── server.ts
-├── .env
-├── .env.example
-├── .eslintrc.json
-├── .gitignore
-├── .prettierrc
-├── package.json
-├── package-lock.json
-└── tsconfig.json
-```
+- **Node.js + Express**
+- **TypeScript**
+- **Prisma ORM** with SQLite (local) or PostgreSQL (prod)
+- **JWT Authentication**
+- **Bcrypt** for password hashing
 
-### Frontend
+### Database
+
+- PostgreSQL 15 (Dockerized)
+
+### DevOps / Infra
+
+- Docker & Docker Compose
+- Nginx (static + reverse proxy)
+- AWS EC2 (for production)
+
+---
+
+## 🗂️ Project Structure
 
 ```
-frontend/
-├── node_modules/
-├── public/
-├── src/
-│   ├── components/
-│   ├── contexts/
-│   ├── hooks/
-│   ├── lib/
-│   ├── pages/
-│   ├── services/
-│   ├── types/
-│   ├── App.css
-│   ├── App.tsx
-│   ├── custom-toast.css
-│   ├── index.css
-│   ├── main.tsx
-│   └── vite-env.d.ts
-├── .gitignore
-├── .prettierrc
-├── eslint.config.js
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-├── tsconfig.app.json
-├── tsconfig.json
-├── tsconfig.node.json
-└── vite.config.ts
+/
+├── backend/                 # Express API
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── routes/
+│   │   ├── prisma/          # Prisma schema and migrations
+│   │   ├── middlewares/
+│   │   └── utils/
+│   └── Dockerfile
+├── frontend/                # React frontend
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   └── routes/
+│   └── Dockerfile
+├── nginx/                   # Nginx config for serving frontend and proxying API
+│   └── default.conf
+├── docker-compose.yml
+└── README.md
 ```
 
-## 🚀 Setup & Installation
+---
 
-### Prerequisites
+## 🌐 API Overview
 
-- Node.js (v18 or higher)
-- npm (v8 or higher)
+All endpoints are under `/api`.
 
-### Backend Setup
+### Auth
 
-1. Navigate to the backend directory:
-
-   ```bash
-   cd backend
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env` file in the backend directory with the following content:
-
-   ```
-   PORT=3000
-   JWT_SECRET=your_jwt_secret_key
-   ```
-
-4. Generate Prisma client:
-
-   ```bash
-   npx prisma generate
-   ```
-
-5. Run database migrations:
-
-   ```bash
-   npx prisma migrate dev
-   ```
-
-6. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-   The backend API will be available at `http://localhost:3000`.
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-   The frontend application will be available at `http://localhost:5173`.
-
-## 📊 Database Schema
-
-The application uses the following data models:
-
-- **User**: Stores user account information
-- **Game**: Tracks individual games with status, dates, and relationships
-- **Category**: Organizes games into custom categories
-- **Platform**: Tracks gaming platforms with details
-
-## 🔄 API Endpoints
-
-### Authentication
-
-- `POST /auth/register` - Register a new user
-- `POST /auth/login` - Log in a user
+- `POST /api/auth/register` – Create account
+- `POST /api/auth/login` – Login and receive token
 
 ### User
 
-- `GET /user` - Get current user profile
-- `PUT /user` - Update user profile
+- `GET /api/user` – Get current user
+- `PUT /api/user` – Update profile
 
 ### Games
 
-- `GET /games` - Get all games for current user
-- `POST /games` - Add a new game
-- `PUT /games/:id` - Update a game
-- `DELETE /games/:id` - Delete a game
+- `GET /api/games`
+- `POST /api/games`
+- `PUT /api/games/:id`
+- `DELETE /api/games/:id`
 
-### Categories
+### Categories & Platforms
 
-- `GET /categories` - Get all categories for current user
-- `POST /categories` - Add a new category
-- `PUT /categories/:id` - Update a category
-- `DELETE /categories/:id` - Delete a category
-
-### Platforms
-
-- `GET /platforms` - Get all platforms for current user
-- `POST /platforms` - Add a new platform
-- `PUT /platforms/:id` - Update a platform
-- `DELETE /platforms/:id` - Delete a platform
+- `GET /api/categories` / `GET /api/platforms`
+- `POST`, `PUT`, `DELETE` available for both
 
 ### Dashboard
 
-- `GET /dashboard` - Get dashboard statistics
+- `GET /api/dashboard` – Game statistics
 
-## 📄 License
+---
 
-This project is licensed under the ISC License.
+## 🔐 Auth
+
+Uses **JWT tokens** for authentication.  
+Send token in the `Authorization` header:
+
+```
+Authorization: Bearer YOUR_TOKEN_HERE
+```
+
+---
+
+## ⚙️ Environment Variables
+
+Example for `backend/.env`:
+
+```
+DATABASE_URL=postgresql://user:password@postgres:5432/db
+JWT_SECRET=your_secret_key
+```
+
+The `frontend` may also use `.env` if needed for proxying.
+
+---
+
+## 🔍 Testing API (via curl)
+
+```bash
+curl http://localhost/api/health
+
+curl -X POST http://localhost/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"username": "dev", "email": "dev@example.com", "password": "123456"}'
+```
+
+---
+
+## 🧪 Testing Notes
+
+- Prisma runs migrations automatically on container startup
+- Nginx serves frontend and proxies API
+- Static files are built once and served efficiently
+- Health check endpoint: `/api/health`
+
+---
+
+## 🚀 Deployment
+
+- Deployed on a **single EC2 instance**
+- All services containerized via **Docker Compose**
+- **PostgreSQL, Backend, Frontend, Nginx** in the same machine
+- Accessible via EC2 public IP
+
+---
+
+## 🧯 Troubleshooting
+
+- View logs: `docker-compose logs -f`
+- Restart containers: `docker-compose restart`
+- See running containers: `docker ps`
+- Monitor resource usage: `docker stats`
+
+---
+
+## 👥 Author
+
+- **Yago Ronchi**

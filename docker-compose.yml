@@ -1,7 +1,6 @@
 version: "3.8"
 
 services:
-  # Database
   postgres:
     image: postgres:15-alpine
     environment:
@@ -18,7 +17,6 @@ services:
           memory: 400M
           cpus: "0.3"
 
-  # Backend
   backend:
     build: ./backend
     environment:
@@ -26,6 +24,8 @@ services:
       PORT: 3000
       NODE_ENV: development
       JWT_SECRET: "your_jwt_secret"
+      HOST: "localhost"
+      API_PREFIX: "/api"
     command: sh -c "npx prisma db push && npm run dev"
     depends_on:
       - postgres
@@ -35,7 +35,6 @@ services:
           memory: 350M
           cpus: "0.4"
 
-  # Frontend (só builda)
   frontend:
     build: ./frontend
     volumes:
@@ -45,10 +44,9 @@ services:
     deploy:
       resources:
         limits:
-          memory: 200M # Só para build
+          memory: 200M
           cpus: "0.3"
 
-  # Nginx (serve frontend + proxy API)
   nginx:
     build: ./nginx
     ports:
@@ -61,9 +59,9 @@ services:
     deploy:
       resources:
         limits:
-          memory: 50M # ← Muito menos!
+          memory: 50M
           cpus: "0.2"
 
 volumes:
   postgres_data:
-  frontend-dist: # ← Volume compartilhado
+  frontend-dist:
