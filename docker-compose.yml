@@ -12,6 +12,11 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          memory: 400M
+          cpus: "0.3"
 
   # Backend
   backend:
@@ -19,36 +24,46 @@ services:
     environment:
       DATABASE_URL: "postgresql://postgres:password@postgres:5432/gamelistdb"
       PORT: 3000
-      JWT_SECRET: "your_secret_key"
-    ports:
-      - "3000:3000"
+      NODE_ENV: development
+      JWT_SECRET: "your_jwt_secret"
+    command: sh -c "npx prisma db push && npm run dev"
     depends_on:
       - postgres
-    command: >
-      sh -c "
-        npx prisma db push &&
-        npx prisma generate &&
-        npm run dev
-      "
+    deploy:
+      resources:
+        limits:
+          memory: 350M
+          cpus: "0.4"
 
-  # Frontend
+  # Frontend (só builda)
   frontend:
     build: ./frontend
-    environment:
-      VITE_API_URL: ${API_URL:-http://localhost/api}
-    ports:
-      - "5173:5173"
+    volumes:
+      - frontend-dist:/var/www/html
     depends_on:
       - backend
+    deploy:
+      resources:
+        limits:
+          memory: 200M # Só para build
+          cpus: "0.3"
 
-  # Nginx (Reverse Proxy)
+  # Nginx (serve frontend + proxy API)
   nginx:
     build: ./nginx
     ports:
       - "80:80"
+    volumes:
+      - frontend-dist:/var/www/html
     depends_on:
       - frontend
       - backend
+    deploy:
+      resources:
+        limits:
+          memory: 50M # ← Muito menos!
+          cpus: "0.2"
 
 volumes:
   postgres_data:
+  frontend-dist: # ← Volume compartilhado

@@ -1,0 +1,76 @@
+version: "3.8"
+
+services:
+  # Database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: gamelistdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          memory: 400M
+          cpus: "0.3"
+
+  # Backend
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/gamelistdb"
+      PORT: 3000
+      JWT_SECRET: "your_secret_key"
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    deploy:
+      resources:
+        limits:
+          memory: 350M
+          cpus: "0.4"
+    command: >
+      sh -c "
+        npx prisma db push &&
+        npx prisma generate &&
+        npm run dev
+      "
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost/api
+      NODE_ENV: production
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    deploy:
+      resources:
+        limits:
+          memory: 300M
+          cpus: "0.4"
+
+  # Nginx
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+    deploy:
+      resources:
+        limits:
+          memory: 50M
+          cpus: "0.1"
+
+volumes:
+  postgres_data:

@@ -1,6 +1,6 @@
 FROM node:18-alpine
 
-WORKDIR /frontend
+WORKDIR /tmp/react
 
 COPY . .
 
@@ -10,9 +10,12 @@ RUN npm install
 
 RUN npm run build
 
-EXPOSE 5173
+RUN mkdir -p /var/www/html
 
-CMD ["npm", "run", "dev"]
+RUN mv dist/* /var/www/html
 
+VOLUME /var/www/html
 
+WORKDIR /
 
+RUN rm -rf /tmp/react
