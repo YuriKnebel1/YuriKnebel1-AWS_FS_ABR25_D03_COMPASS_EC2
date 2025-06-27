@@ -24,8 +24,6 @@ services:
       PORT: 3000
       NODE_ENV: development
       JWT_SECRET: "your_jwt_secret"
-      HOST: "localhost"
-      API_PREFIX: "/api"
     command: sh -c "npx prisma db push && npm run dev"
     depends_on:
       - postgres
