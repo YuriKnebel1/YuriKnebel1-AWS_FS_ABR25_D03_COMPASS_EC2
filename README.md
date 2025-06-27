@@ -43,10 +43,9 @@ docker-compose down -v
 
 ## 🌍 Demo Online
 
-- **Frontend:** http://ec2-18-222-115-86.us-east-2.compute.amazonaws.com/
+- **Frontend:** http://ec2-3-145-151-18.us-east-2.compute.amazonaws.com/
 - **API Health Check:**
-  - http://ec2-18-222-115-86.us-east-2.compute.amazonaws.com/api/health
-  - http://18.222.115.86/api/health
+  - http://ec2-3-145-151-18.us-east-2.compute.amazonaws.com/api/health
 
 ---
 
