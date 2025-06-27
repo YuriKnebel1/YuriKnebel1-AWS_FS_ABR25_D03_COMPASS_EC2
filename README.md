@@ -16,7 +16,7 @@ A fullstack application for managing a personal game library. Users can register
 Clone the repository and start all services:
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 Access the app locally:
@@ -28,13 +28,13 @@ Access the app locally:
 Stop and clean up:
 
 ```bash
-docker-compose down
+docker compose down
 ```
 
 🧹 To remove volumes and reset database:
 
 ```bash
-docker-compose down -v
+docker compose down -v
 ```
 
 ---
