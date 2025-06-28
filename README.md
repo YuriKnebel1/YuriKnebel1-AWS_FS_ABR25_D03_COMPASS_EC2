@@ -41,11 +41,40 @@ docker compose down -v
 
 ---
 
-## 🌍 Demo Online
+## 🌍 Live Application
 
-- **Frontend:** http://ec2-3-145-151-18.us-east-2.compute.amazonaws.com/
-- **API Health Check:**
-  - http://ec2-3-145-151-18.us-east-2.compute.amazonaws.com/api/health
+The application is deployed and running on AWS EC2. You can access it directly without any setup:
+
+### 🔗 Access the App
+
+- **Application URL**: http://ec2-18-117-151-223.us-east-2.compute.amazonaws.com
+- **API Health Check**: http://ec2-18-117-151-223.us-east-2.compute.amazonaws.com/api/health
+
+### 📱 How to Use the App
+
+1. **Open the Application**: Visit the URL above in your web browser
+2. **Register**: Create a new account by clicking "Register" and filling in your details
+3. **Login**: Use your credentials to log into the application
+4. **Manage Your Games**: Once logged in, you can:
+   - ➕ Add new games to your library
+   - 🏷️ Create and manage categories (e.g., Action, RPG, Strategy)
+   - 🎮 Create and manage platforms (e.g., PC, PlayStation, Xbox)
+   - ✏️ Edit existing games, categories, and platforms
+   - 🗑️ Delete items you no longer need
+   - 📊 View dashboard statistics about your game collection
+
+### 🎯 Features Available
+
+- **User Authentication**: Secure registration and login system
+- **Game Library Management**: Add, edit, and delete games from your personal collection
+- **Organization Tools**: Categorize games by genre and platform
+- **Dashboard Analytics**: View statistics about your game collection
+- **Responsive Design**: Works on desktop, tablet, and mobile devices
+- **Real-time Updates**: Changes are immediately reflected in the interface
+
+### 🔒 Security Note
+
+Your data is securely stored and each user has access only to their own game library.
 
 ---
 
@@ -162,11 +191,32 @@ The `frontend` may also use `.env` if needed for proxying.
 
 ---
 
-## 🔍 Testing API (via curl)
+## 🔍 Testing API
+
+### Test with Live Deployment
 
 ```bash
+# Health check
+curl http://ec2-18-117-151-223.us-east-2.compute.amazonaws.com/api/health
+
+# Register a new user
+curl -X POST http://ec2-18-117-151-223.us-east-2.compute.amazonaws.com/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"username": "testuser", "email": "test@example.com", "password": "123456"}'
+
+# Login
+curl -X POST http://ec2-18-117-151-223.us-east-2.compute.amazonaws.com/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "test@example.com", "password": "123456"}'
+```
+
+### Test with Local Development
+
+```bash
+# Health check (local)
 curl http://localhost/api/health
 
+# Register (local)
 curl -X POST http://localhost/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"username": "dev", "email": "dev@example.com", "password": "123456"}'
@@ -185,10 +235,27 @@ curl -X POST http://localhost/api/auth/register \
 
 ## 🚀 Deployment
 
-- Deployed on a **single EC2 instance**
-- All services containerized via **Docker Compose**
-- **PostgreSQL, Backend, Frontend, Nginx** in the same machine
-- Accessible via EC2 public IP
+### Current Live Deployment
+
+- **Host**: AWS EC2 Instance
+- **URL**: http://ec2-18-117-151-223.us-east-2.compute.amazonaws.com
+- **Architecture**: Single EC2 instance running all services via Docker Compose
+- **Services**: PostgreSQL, Node.js Backend, React Frontend, Nginx (all containerized)
+- **Status**: ✅ Live and Running
+
+### Deployment Architecture
+
+- **Frontend**: React app served by Nginx
+- **Backend**: Node.js Express API with Prisma ORM
+- **Database**: PostgreSQL container
+- **Reverse Proxy**: Nginx handling static files and API routing
+- **Security**: JWT-based authentication, password hashing with bcrypt
+
+### Monitoring
+
+- Health check endpoint available at `/api/health`
+- All services monitored via Docker container logs
+- Automatic restart policies configured for high availability
 
 ---
 
@@ -203,4 +270,4 @@ curl -X POST http://localhost/api/auth/register \
 
 ## 👥 Author
 
-- **Yago Ronchi**
+- **Yuri Knebel**
