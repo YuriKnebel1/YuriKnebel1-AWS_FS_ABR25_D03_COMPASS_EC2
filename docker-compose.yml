@@ -1,45 +1,45 @@
 version: "3.8"
 
 services:
-  postgres:
-    image: postgres:15-alpine
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: gamelistdb
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: gamelistdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
-  backend:
-    build: ./backend
-    environment:
-      DATABASE_URL: "postgresql://postgres:password@postgres:5432/gamelistdb"
-      PORT: 3000
-      NODE_ENV: development
-      JWT_SECRET: "your_jwt_secret"
-    command: sh -c "npx prisma db push && npm run dev"
-    depends_on:
-      - postgres
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: "postgresql://postgres:password@postgres:5432/gamelistdb"
+      PORT: 3000
+      NODE_ENV: development
+      JWT_SECRET: "your_jwt_secret"
+    command: sh -c "npx prisma db push && npm run dev"
+    depends_on:
+      - postgres
 
-  frontend:
-    build: ./frontend
-    volumes:
-      - frontend-dist:/var/www/html
-    depends_on:
-      - backend
+  frontend:
+    build: ./frontend
+    volumes:
+      - frontend-dist:/var/www/html
+    depends_on:
+      - backend
 
-  nginx:
-    build: ./nginx
-    ports:
-      - "80:80"
-    volumes:
-      - frontend-dist:/var/www/html
-    depends_on:
-      - frontend
-      - backend
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    volumes:
+      - frontend-dist:/var/www/html
+    depends_on:
+      - frontend
+      - backend
 
 volumes:
-  postgres_data:
-  frontend-dist:
+  postgres_data:
+  frontend-dist:
